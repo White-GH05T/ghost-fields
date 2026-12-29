@@ -667,10 +667,9 @@ export class GhostField {
         eye.setAttribute('aria-label', show ? L.hidePassword : L.showPassword);
         eye.title = eye.getAttribute('aria-label');
         eye.innerHTML = svg(show ? 'eyeOff' : 'eye');
-        if (document.activeElement === input || this.wrap.contains(document.activeElement)) {
-          input.focus();
-          try { input.setSelectionRange(s, e); } catch { /* no caret */ }
-        }
+        // switching the type can reset the caret, so put it back (and the focus, if it was in the field)
+        if (this.wrap.contains(document.activeElement)) input.focus({ preventScroll: true });
+        try { input.setSelectionRange(s, e); } catch { /* no caret */ }
       });
     } else this.addIcon('lock');
 

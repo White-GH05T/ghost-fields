@@ -136,8 +136,9 @@ test('password: show and hide, strength, rules, Caps Lock and matching', async (
   await p.type('#password', 'Defgh1!');
   assert.deepEqual(await read(), { strength: 'Strong', ok: ['min', 'upper', 'number', 'symbol'] });
   // the eye shows the password and keeps the caret
-  await p.evaluate(() => document.querySelector('#password').setSelectionRange(2, 2));
+  await p.evaluate(() => { const e = document.querySelector('#password'); e.focus(); e.setSelectionRange(2, 2); });
   await p.click('#password ~ .gf-end .gf-eye');
+  await p.waitForTimeout(30);
   let r = await p.$eval('#password', e => ({ type: e.type, caret: e.selectionStart, focused: document.activeElement === e, pressed: e.parentElement.querySelector('.gf-eye').getAttribute('aria-pressed'), label: e.parentElement.querySelector('.gf-eye').getAttribute('aria-label') }));
   assert.deepEqual(r, { type: 'text', caret: 2, focused: true, pressed: 'true', label: 'Hide password' });
   await p.click('#password ~ .gf-end .gf-eye');
