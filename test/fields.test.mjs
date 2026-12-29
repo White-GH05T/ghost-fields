@@ -136,10 +136,18 @@ test('password: show and hide, strength, rules, Caps Lock and matching', async (
   await p.type('#password', 'Defgh1!');
   assert.deepEqual(await read(), { strength: 'Strong', ok: ['min', 'upper', 'number', 'symbol'] });
   // the eye shows the password and keeps the caret
-  await p.evaluate(() => { const e = document.querySelector('#password'); e.focus(); e.setSelectionRange(2, 2); });
-  await p.click('#password ~ .gf-end .gf-eye');
-  await p.waitForTimeout(30);
-  let r = await p.$eval('#password', e => ({ type: e.type, caret: e.selectionStart, focused: document.activeElement === e, pressed: e.parentElement.querySelector('.gf-eye').getAttribute('aria-pressed'), label: e.parentElement.querySelector('.gf-eye').getAttribute('aria-label') }));
+  await p.click('#password');
+  let r = await p.evaluate(() => {
+    const e = document.querySelector('#password');
+    const eye = e.parentElement.querySelector('.gf-eye');
+    e.setSelectionRange(2, 2);
+    const before = e.selectionStart;
+    eye.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+    eye.click();
+    return { type: e.type, caret: e.selectionStart, focused: document.activeElement === e, pressed: eye.getAttribute('aria-pressed'), label: eye.getAttribute('aria-label'), before };
+  });
+  assert.equal(r.before, 2, 'caret set before the switch');
+  delete r.before;
   assert.deepEqual(r, { type: 'text', caret: 2, focused: true, pressed: 'true', label: 'Hide password' });
   await p.click('#password ~ .gf-end .gf-eye');
   assert.equal(await p.$eval('#password', e => e.type), 'password');
