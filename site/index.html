@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ghostFields</title>
+<meta name="description" content="Form inputs that fix what people type and check it: names capitalised, emails in lower case with typo hints, password show/hide and strength, digits-only phones, number steppers with thousands separators, and date pickers. No dependencies.">
+<meta property="og:title" content="ghostFields: form inputs that check themselves">
+<meta name="theme-color" content="#15171C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2315171C'/><path d='M9 25V13a7 7 0 0 1 14 0v12l-3.5-2.5L16 25l-3.5-2.5z' fill='%23C9F5E4'/><path d='M11.5 15.5h9' stroke='%2315171C' stroke-width='2' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="/dist/ghost-fields.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><span class="ghost" aria-hidden="true"></span>ghostFields</a>
+    <nav aria-label="Main"><a href="#playground">Playground</a><a href="#install" class="nav-extra">Install</a><a href="#options" class="nav-extra">Options</a><a href="https://github.com/White-GH05T/ghost-fields">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Form inputs that fix what people type.</h1>
+      <p class="lede">Names get their capitals, emails go lower case, phones keep only digits, and numbers get steppers and thousands separators. Passwords can be shown, dates are picked from a calendar or three selects, and every field checks itself with clear messages. No dependencies, any CSS framework, English and Arabic.</p>
+    </section>
+
+    <section id="playground" aria-labelledby="pg-title">
+      <h2 id="pg-title">Playground</h2>
+      <p class="intro">Pick a field and change its options. The field is rebuilt each time, and the code under it matches what you see.</p>
+      <div class="pg">
+        <div class="pg-stage" id="pg-stage" data-stage="light">
+          <form class="pg-form" id="pg-form">
+            <label class="pg-label" for="pg-field" id="pg-label">Full name</label>
+            <div id="pg-holder"></div>
+            <p class="pg-hint" id="pg-hint"></p>
+            <div class="pg-actions">
+              <button type="submit" class="btn btn-primary">Submit the form</button>
+              <button type="button" class="btn" id="pg-clear">Clear the field</button>
+            </div>
+            <p class="pg-result" id="pg-result" role="status"></p>
+          </form>
+        </div>
+
+        <div class="pg-info">
+          <div class="pg-box"><h3>Value</h3><output id="pg-value" for="pg-field"></output></div>
+          <div class="pg-box"><h3>Events</h3><ol class="pg-log" id="pg-log" aria-live="off"></ol></div>
+        </div>
+
+        <div class="pg-code output">
+          <div class="tabs" role="tablist" aria-label="Code for this field">
+            <button type="button" role="tab" id="tab-html" aria-selected="true" aria-controls="pg-code">HTML and Blade</button>
+            <button type="button" role="tab" id="tab-js" aria-selected="false" aria-controls="pg-code">JavaScript</button>
+            <button type="button" class="copy" id="pg-copy">Copy</button>
+          </div>
+          <pre class="out" id="pg-code" role="tabpanel" aria-labelledby="tab-html"></pre>
+        </div>
+
+        <form class="pg-controls" id="pg-opts" aria-label="Options">
+          <fieldset>
+            <legend>Field</legend>
+            <div class="chips">
+              <label><input type="radio" name="kind" value="name" checked><span>Name</span></label>
+              <label><input type="radio" name="kind" value="email"><span>Email</span></label>
+              <label><input type="radio" name="kind" value="password"><span>Password</span></label>
+              <label><input type="radio" name="kind" value="tel"><span>Phone</span></label>
+              <label><input type="radio" name="kind" value="number"><span>Number</span></label>
+              <label><input type="radio" name="kind" value="date"><span>Date</span></label>
+              <label><input type="radio" name="kind" value="range"><span>Date range</span></label>
+              <label><input type="radio" name="kind" value="split"><span>Split date</span></label>
+              <label><input type="radio" name="kind" value="text"><span>Text</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset data-for="name">
+            <legend>Name</legend>
+            <div class="field"><span>Capitals</span>
+              <div class="seg"><label><input type="radio" name="nameCase" value="title" checked><span>Words</span></label><label><input type="radio" name="nameCase" value="upper"><span>All</span></label><label><input type="radio" name="nameCase" value="false"><span>Off</span></label></div></div>
+          </fieldset>
+          <fieldset data-for="email">
+            <legend>Email</legend>
+            <label class="switch"><input type="checkbox" name="lowercase" checked><span>Lower case while typing</span></label>
+            <label class="switch"><input type="checkbox" name="suggest" checked><span>Suggest fixes for typos</span></label>
+          </fieldset>
+          <fieldset data-for="password">
+            <legend>Password</legend>
+            <label class="switch"><input type="checkbox" name="toggle" checked><span>Show and hide button</span></label>
+            <label class="switch"><input type="checkbox" name="strength" checked><span>Strength meter</span></label>
+            <label class="switch"><input type="checkbox" name="capsLock" checked><span>Caps Lock warning</span></label>
+            <div class="field field-wide"><span>Rules</span>
+              <div class="chips">
+                <label><input type="checkbox" name="rule" value="min" checked><span>8+ characters</span></label>
+                <label><input type="checkbox" name="rule" value="upper" checked><span>Upper case</span></label>
+                <label><input type="checkbox" name="rule" value="lower"><span>Lower case</span></label>
+                <label><input type="checkbox" name="rule" value="number" checked><span>Number</span></label>
+                <label><input type="checkbox" name="rule" value="symbol"><span>Symbol</span></label>
+              </div></div>
+          </fieldset>
+          <fieldset data-for="tel">
+            <legend>Phone</legend>
+            <label class="field"><span>Prefix shown before it</span><input type="text" name="prefix" value="+971" maxlength="8"></label>
+            <label class="switch"><input type="checkbox" name="allowPlus"><span>Allow a + at the start</span></label>
+            <label class="field"><span>Fewest digits</span><input type="number" name="telMin" min="1" max="20" value="9"></label>
+            <label class="field"><span>Most digits</span><input type="number" name="telMax" min="1" max="20" value="12"></label>
+          </fieldset>
+          <fieldset data-for="number">
+            <legend>Number</legend>
+            <div class="field"><span>+ and − buttons</span>
+              <div class="seg"><label><input type="radio" name="stepper" value="end" checked><span>End</span></label><label><input type="radio" name="stepper" value="sides"><span>Sides</span></label><label><input type="radio" name="stepper" value="false"><span>Off</span></label></div></div>
+            <label class="switch"><input type="checkbox" name="separators" checked><span>Thousands separators</span></label>
+            <label class="field"><span>Decimal places</span><input type="number" name="decimals" min="0" max="6" value="2"></label>
+            <label class="field"><span>Lowest</span><input type="number" name="nMin" value="0"></label>
+            <label class="field"><span>Highest</span><input type="number" name="nMax" placeholder="Any"></label>
+          </fieldset>
+          <fieldset data-for="date range">
+            <legend>Date</legend>
+            <div class="field field-wide"><span>Format</span>
+              <div class="chips">
+                <label><input type="radio" name="format" value="dd/mm/yyyy" checked><span>dd/mm/yyyy</span></label>
+                <label><input type="radio" name="format" value="mm/dd/yyyy"><span>mm/dd/yyyy</span></label>
+                <label><input type="radio" name="format" value="yyyy-mm-dd"><span>yyyy-mm-dd</span></label>
+                <label><input type="radio" name="format" value="dd.mm.yyyy"><span>dd.mm.yyyy</span></label>
+                <label><input type="radio" name="format" value="dd mmm yyyy"><span>dd mmm yyyy</span></label>
+              </div></div>
+            <div class="field"><span>Week starts on</span>
+              <div class="seg"><label><input type="radio" name="weekStart" value="1" checked><span>Mon</span></label><label><input type="radio" name="weekStart" value="0"><span>Sun</span></label><label><input type="radio" name="weekStart" value="6"><span>Sat</span></label></div></div>
+            <label class="switch"><input type="checkbox" name="futureOnly"><span>Only today and later</span></label>
+            <label class="switch"><input type="checkbox" name="noWeekend"><span>No Saturdays or Sundays</span></label>
+          </fieldset>
+          <fieldset data-for="split">
+            <legend>Split date</legend>
+            <div class="field"><span>Order</span>
+              <div class="seg"><label><input type="radio" name="order" value="dd/mm/yyyy" checked><span>D M Y</span></label><label><input type="radio" name="order" value="mm/dd/yyyy"><span>M D Y</span></label><label><input type="radio" name="order" value="yyyy-mm-dd"><span>Y M D</span></label></div></div>
+            <div class="field"><span>Months as</span>
+              <div class="seg"><label><input type="radio" name="monthNames" value="long" checked><span>Names</span></label><label><input type="radio" name="monthNames" value="short"><span>Short</span></label><label><input type="radio" name="monthNames" value="false"><span>Numbers</span></label></div></div>
+            <label class="switch"><input type="checkbox" name="pastOnly" checked><span>Up to today (date of birth)</span></label>
+          </fieldset>
+          <fieldset data-for="text name password">
+            <legend>Length</legend>
+            <label class="field"><span>Fewest characters</span><input type="number" name="minLength" min="0" max="200" placeholder="Any"></label>
+            <label class="field"><span>Most characters</span><input type="number" name="maxLength" min="1" max="500" placeholder="Any"></label>
+            <label class="switch" data-for="text"><input type="checkbox" name="counter"><span>Show a character counter</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Checks</legend>
+            <label class="switch"><input type="checkbox" name="required" checked><span>Required</span></label>
+            <div class="field"><span>Show errors</span>
+              <div class="seg"><label><input type="radio" name="validateOn" value="blur" checked><span>On leaving</span></label><label><input type="radio" name="validateOn" value="input"><span>Typing</span></label><label><input type="radio" name="validateOn" value="submit"><span>Submit</span></label></div></div>
+            <label class="switch"><input type="checkbox" name="showValid"><span>Mark valid fields</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Look</legend>
+            <div class="chips" id="pg-themes"></div>
+            <div class="field"><span>Size</span>
+              <div class="seg"><label><input type="radio" name="size" value="sm"><span>Small</span></label><label><input type="radio" name="size" value="md" checked><span>Medium</span></label><label><input type="radio" name="size" value="lg"><span>Large</span></label></div></div>
+            <div class="field"><span>Language</span>
+              <div class="seg"><label><input type="radio" name="lang" value="en" checked><span>English</span></label><label><input type="radio" name="lang" value="ar"><span>العربية</span></label></div></div>
+            <label class="switch"><input type="checkbox" name="icon" checked><span>Icon at the end</span></label>
+          </fieldset>
+          <button type="reset" class="btn">Reset all options</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="examples" aria-labelledby="ex-title">
+      <h2 id="ex-title">A real form</h2>
+      <p class="intro">A sign-up form with one attribute on the form: <code>data-ghost-fields</code>. Submit it empty to see the messages, then fill it in.</p>
+      <div class="demo-form">
+        <form id="signup" data-ghost-fields novalidate>
+          <div class="row">
+            <div><label for="s-first">First name</label><input id="s-first" name="first_name" required></div>
+            <div><label for="s-last">Last name</label><input id="s-last" name="last_name" required></div>
+          </div>
+          <label for="s-email">Email</label><input id="s-email" name="email" type="email" required>
+          <div class="row">
+            <div><label for="s-pass">Password</label><input id="s-pass" name="password" type="password" autocomplete="new-password" data-rules="min:8,upper,number" required></div>
+            <div><label for="s-pass2">Confirm password</label><input id="s-pass2" name="password_confirmation" type="password" data-match="#s-pass" required></div>
+          </div>
+          <div class="row">
+            <div><label for="s-phone">Mobile</label><input id="s-phone" name="mobile" type="tel" data-prefix="+971" minlength="9" maxlength="9" required></div>
+            <div><label for="s-dob">Date of birth</label><input id="s-dob" name="dob" type="date" data-mode="split" max="today" required></div>
+          </div>
+          <div class="row">
+            <div><label for="s-stay">Stay</label><input id="s-stay" name="stay" type="date" data-mode="range" data-range-names="check_in,check_out" min="today" required></div>
+            <div><label for="s-guests">Guests</label><input id="s-guests" name="guests" type="number" min="1" max="8" value="2" data-stepper="sides"></div>
+          </div>
+          <div class="pg-actions"><button type="submit" class="btn btn-primary">Create account</button><button type="reset" class="btn">Reset</button><button type="button" class="btn" id="open-modal">Open in a modal</button></div>
+          <pre class="out form-out" id="signup-out" hidden></pre>
+        </form>
+      </div>
+    </section>
+
+    <dialog class="sheet" id="modal" aria-labelledby="modal-title">
+      <form class="sheet-body" data-ghost-fields method="dialog">
+        <h3 id="modal-title">Book a table</h3>
+        <label for="m-date">Date</label><input id="m-date" name="date" type="date" min="today" required>
+        <label for="m-phone">Phone</label><input id="m-phone" name="phone" type="tel" data-prefix="+971" minlength="9" required>
+        <div class="sheet-actions"><button type="button" class="btn" id="close-modal">Close</button></div>
+      </form>
+    </dialog>
+
+    <section id="install">
+      <h2>Install</h2>
+      <div class="ways">
+        <div><h3>With npm</h3>
+<pre class="code"><span class="c">npm install @white_ghost/ghost-fields</span>
+
+import GhostFields from '@white_ghost/ghost-fields';
+
+GhostFields.init();            // every [data-ghost-fields] form
+new GhostFields('#email');     // or one input</pre></div>
+        <div><h3>With a script tag</h3>
+<pre class="code">&lt;script src="https://cdn.jsdelivr.net/npm/
+  @white_ghost/ghost-fields@1/dist/ghost-fields.min.js"&gt;&lt;/script&gt;
+
+&lt;form data-ghost-fields&gt;
+  &lt;input name="full_name" required&gt;
+  &lt;input type="email" name="email"&gt;
+&lt;/form&gt;</pre>
+          <p>No stylesheet needed: it adds its own CSS. Fields inside a <code>data-ghost-fields</code> form are enhanced on load.</p></div>
+        <div><h3>In Laravel</h3>
+<pre class="code">&lt;form method="POST" data-ghost-fields&gt;
+  @csrf
+  &lt;input type="email" name="email" required
+    value="{{ old('email') }}"
+    data-error="{{ $errors->first('email') }}"&gt;
+  &lt;input type="date" name="dob" data-mode="split"
+    value="{{ old('dob') }}" max="today"&gt;
+&lt;/form&gt;</pre>
+          <p>Dates are sent as <code>yyyy-mm-dd</code> and numbers without separators, so Laravel's <code>date</code> and <code>numeric</code> rules just work. <code>data-error</code> shows the server's message.</p></div>
+      </div>
+    </section>
+
+    <section id="options">
+      <h2>What each field does</h2>
+      <p class="intro">Fields are picked from the input's type and name. The README lists every option.</p>
+      <div class="table-wrap"><table class="opts">
+        <thead><tr><th>Field</th><th>What it does</th><th>Try</th></tr></thead>
+        <tbody>
+          <tr><td>Name</td><td>Any text input named like <code>name</code>, <code>first-name</code>, <code>fName</code> or <code>full_name</code>. Capitals as you type, tidied when you leave, letters only. <code>username</code> is left alone.</td><td><code>data-name-case="upper"</code></td></tr>
+          <tr><td>Email</td><td>Lower case as you type, no spaces, a strict check, and “Did you mean gmail.com?”.</td><td><code>data-suggest="false"</code></td></tr>
+          <tr><td>Password</td><td>Show and hide, a strength meter on new passwords, a rules checklist, Caps Lock warning, and matching a confirmation field.</td><td><code>data-rules="min:8,upper,number"</code></td></tr>
+          <tr><td>Phone</td><td>Digits only; Arabic digits become 0–9. Lengths are counted in digits. An optional prefix like +971.</td><td><code>data-prefix="+971"</code></td></tr>
+          <tr><td>Number</td><td>+ and − buttons (hold to repeat), arrow keys, min, max, step and decimals, and thousands separators that the form never sends.</td><td><code>data-separators data-stepper="sides"</code></td></tr>
+          <tr><td>Date</td><td>A calendar for one day or a range, typing with a mask, any format, min and max (including <code>today</code>), and disabled days.</td><td><code>data-mode="range" data-format="dd mmm yyyy"</code></td></tr>
+          <tr><td>Split date</td><td>Day, month and year selects that know month lengths and leap years.</td><td><code>data-mode="split"</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+  <footer>
+    <span>Built by <a href="https://www.abdrahman.in">Abdul Rahman M</a>. MIT licensed. Also see <a href="https://ghost-select.vercel.app">ghostSelect</a> and <a href="https://my-ghosteditor.vercel.app">ghostEditor</a>.</span>
+    <span><a href="https://github.com/White-GH05T/ghost-fields">Source on GitHub</a> · <a href="https://www.npmjs.com/package/@white_ghost/ghost-fields">npm</a></span>
+  </footer>
+</div>
+<script type="module" src="/site.js"></script>
+</body>
+</html>

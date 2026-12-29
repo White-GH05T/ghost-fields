@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>modals</title>
+<link rel="stylesheet" href="/dist/ghost-fields.css">
+<style>
+  /* a modal built like Bootstrap's: fixed, high z-index, overflow hidden, a transformed dialog, a backdrop */
+  .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1050; }
+  .modal { position: fixed; inset: 0; z-index: 1055; overflow: hidden; }
+  .modal-dialog { width: 360px; margin: 40px auto; transform: translate(0, 0); background: #fff; border-radius: 8px; }
+  .modal-body { height: 110px; overflow: hidden; padding: 16px; position: relative; }
+  .sticky { position: fixed; left: 0; right: 0; top: 200px; height: 400px; z-index: 99999; background: rgba(255,0,0,.2); }
+</style></head>
+<body style="font:14px system-ui">
+<div class="backdrop"></div>
+<div class="modal" id="modal" tabindex="-1" role="dialog" aria-modal="true">
+  <div class="modal-dialog"><div class="modal-body">
+    <input id="m1" type="date" name="m1" value="2026-12-05">
+  </div></div>
+</div>
+<div class="sticky"></div>
+<dialog id="dlg" style="width:340px"><div style="height:80px;overflow:hidden"><input id="d1" type="date" name="d1" data-mode="range"></div></dialog>
+<script type="module">
+  import GF from '/dist/ghost-fields.js';
+  const modal = document.getElementById('modal');
+  window.modalClosed = false;
+  // a focus trap like Bootstrap's: focus that leaves the modal is pulled back
+  document.addEventListener('focusin', e => { if (!modal.contains(e.target) && !document.getElementById('dlg').open) modal.focus(); });
+  modal.addEventListener('keydown', e => { if (e.key === 'Escape') window.modalClosed = true; });
+  window.mf = new GF('#m1');
+  window.df = new GF('#d1', GF.optionsFrom(document.getElementById('d1')));
+  window.ready = true;
+</script>
+</body></html>

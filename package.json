@@ -1,0 +1,72 @@
+{
+  "name": "@white_ghost/ghost-fields",
+  "version": "1.0.0",
+  "description": "Better form inputs with validation: name capitalisation, lower-case email with typo hints, password show/hide and strength, digits-only phone, number steppers and thousands separators, and date pickers (single, range, or day/month/year selects). No dependencies, works in modals and with any CSS framework.",
+  "type": "module",
+  "main": "./dist/ghost-fields.js",
+  "module": "./dist/ghost-fields.js",
+  "types": "./types/index.d.ts",
+  "style": "./dist/ghost-fields.css",
+  "unpkg": "./dist/ghost-fields.min.js",
+  "jsdelivr": "./dist/ghost-fields.min.js",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/ghost-fields.js",
+      "default": "./dist/ghost-fields.js"
+    },
+    "./css": "./dist/ghost-fields.css",
+    "./style.css": "./dist/ghost-fields.css",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "types"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./dist/ghost-fields.min.js"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "site": "node build.mjs && node site/build-site.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "input",
+    "form",
+    "validation",
+    "datepicker",
+    "date-range",
+    "password",
+    "email",
+    "phone",
+    "number",
+    "stepper",
+    "laravel",
+    "livewire",
+    "tailwindcss",
+    "bootstrap",
+    "rtl",
+    "arabic"
+  ],
+  "homepage": "https://github.com/White-GH05T/ghost-fields",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/White-GH05T/ghost-fields.git"
+  },
+  "bugs": {
+    "url": "https://github.com/White-GH05T/ghost-fields/issues"
+  },
+  "author": "Abdul Rahman M (https://www.abdrahman.in)",
+  "license": "MIT"
+}
