@@ -1,0 +1,45 @@
+# ghostFields
+
+> Form inputs that fix what people type and check it: name capitalisation, lower-case email with typo hints, password show/hide and strength, digits-only phone, number steppers and thousands separators, and date pickers (one day, a range, or day/month/year selects). No dependencies. Messages replace browser bubbles; dates are sent as yyyy-mm-dd and numbers without separators.
+
+- npm: `@white_ghost/ghost-fields`
+- Script tag: `https://cdn.jsdelivr.net/npm/@white_ghost/ghost-fields@1/dist/ghost-fields.min.js`
+- Types: `https://cdn.jsdelivr.net/npm/@white_ghost/ghost-fields@1/types/index.d.ts`
+
+## Docs
+
+- [README](https://github.com/White-GH05T/ghost-fields/blob/main/README.md): every option and method
+- [Playground](https://ghost-fields.vercel.app/#playground): pick a field, change options, copy the code
+- [Skill for AI agents](https://github.com/White-GH05T/ghost-fields/blob/main/skills/ghost-fields/SKILL.md): install with `npx skills add White-GH05T/ghost-fields`
+
+## Quick start
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@white_ghost/ghost-fields@1/dist/ghost-fields.min.js"></script>
+<form method="POST" data-ghost-fields>
+  <input name="full_name" required>
+  <input type="email" name="email" required>
+  <input type="password" name="password" autocomplete="new-password" data-rules="min:8,upper,number">
+  <input type="tel" name="mobile" data-prefix="+971" minlength="9">
+  <input type="number" name="price" step="0.01" data-separators>
+  <input type="date" name="stay" data-mode="range">
+  <input type="date" name="dob" data-mode="split" max="today">
+</form>
+```
+
+## Field types
+
+- name: text inputs named like name, first-name, fName, full_name, lastName (not username). Capitals while typing, tidied on blur, letters only. Option nameCase.
+- email: lower case, no spaces, strict check, "Did you mean …?" hint. Options lowercase, suggest, domains.
+- password: show/hide, strength meter (on for autocomplete="new-password"), rules checklist, Caps Lock warning, match. Options toggle, strength, rules ("min:8,upper,lower,number,symbol"), match, capsLock.
+- tel: digits only, Arabic digits converted, lengths in digits. Options allowPlus, prefix.
+- number: steppers, arrow keys, min/max/step/decimals, separators. Options stepper ('end', 'sides', false), separators, separator, decimals.
+- date: calendar for one day or a range, typing mask, min/max (yyyy-mm-dd or today). Options mode ('single', 'range', 'split'), format, valueFormat, weekStart, rangeNames, rangeSeparator, disabledDates, disabledWeekdays, monthNames, years, yearOrder.
+
+## All fields
+
+Options: type, theme (light, dark, auto, paper, ocean, contrast, minimal, midnight), size (sm, md, lg), lang (en, ar), dir, labels, messages, icon, validateOn ('blur', 'input', 'submit'), showValid, counter, required, minLength, maxLength, pattern, validate, injectStyles, nonce, on. Set as data-* attributes too (data-validate-on, data-msg-required, data-error).
+
+Methods: getValue, setValue(value, { silent }), validate, isValid, setError, clearError, stepBy, focus, enable, disable, setTheme, setSize, reset, on, off, destroy. Statics: GhostFields.init, GhostFields.validate(form), GhostFields.showErrors(form, errors), GhostFields.get, GhostFields.css.
+
+Events: ready, input, change, blur, valid, invalid, select, open, close, destroy.

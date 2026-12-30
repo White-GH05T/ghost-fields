@@ -1,6 +1,6 @@
 {
   "name": "@white_ghost/ghost-fields",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Better form inputs with validation: name capitalisation, lower-case email with typo hints, password show/hide and strength, digits-only phone, number steppers and thousands separators, and date pickers (single, range, or day/month/year selects). No dependencies, works in modals and with any CSS framework.",
   "type": "module",
   "main": "./dist/ghost-fields.js",
@@ -22,7 +22,8 @@
   },
   "files": [
     "dist",
-    "types"
+    "types",
+    "AGENTS.md"
   ],
   "sideEffects": [
     "*.css",
@@ -59,7 +60,7 @@
     "rtl",
     "arabic"
   ],
-  "homepage": "https://github.com/White-GH05T/ghost-fields",
+  "homepage": "https://ghost-fields.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/White-GH05T/ghost-fields.git"

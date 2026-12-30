@@ -23,7 +23,7 @@ Form inputs that fix what people type and check it. Add `data-ghost-fields` to a
 - **8 themes and 3 sizes,** matching [ghostSelect](https://github.com/White-GH05T/ghost-select). English and Arabic with right-to-left support. Keyboard and screen reader support.
 - **Laravel and Livewire friendly.** Show server errors with `data-error`, or send a 422 response straight to `showErrors()`. `wire:model` keeps working.
 
-**Live playground:** [White-GH05T/ghost-fields](https://github.com/White-GH05T/ghost-fields)
+**Live playground:** [ghost-fields.vercel.app](https://ghost-fields.vercel.app)
 
 ## Install
 
@@ -216,6 +216,12 @@ Each theme is a set of CSS variables, so you can adjust one or write your own:
 ```
 
 You can find every variable at the top of `dist/ghost-fields.css`.
+
+## Use with AI assistants
+
+- **Skill:** `npx skills add White-GH05T/ghost-fields` installs a skill that tells Claude Code, Cursor and other coding agents when and how to use ghostFields.
+- **In your project:** the package ships an `AGENTS.md`, so agents read the real API from `node_modules/@white_ghost/ghost-fields/AGENTS.md` instead of guessing.
+- **Docs for AI tools:** [ghost-fields.vercel.app/llms.txt](https://ghost-fields.vercel.app/llms.txt).
 
 ## Development
 

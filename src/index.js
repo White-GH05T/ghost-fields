@@ -2,7 +2,7 @@ import { GhostField, DEFAULTS, CSS, fieldsIn, focusFirstError, isPersonName, tit
 import { LANGS } from './i18n.js';
 import * as dates from './dates.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 
 const bool = v => v != null && v !== 'false';
 const num = v => (v == null || v === '' || Number.isNaN(+v) ? undefined : +v);
